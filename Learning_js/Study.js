@@ -267,7 +267,7 @@ console.log(felto === persila); true
 //    return arr;
 // }
 //
-//--------------------------------------------list example thing
+//--------------------------------------------list example thing 
 // let firma = {
 //     value: 1,
 //     rest:{
@@ -278,4 +278,81 @@ console.log(felto === persila); true
 //         }
 //     }
 // };
-//---------------------------------------------------------------------Chapter 5. 
+//------------------------------------------------------------- A List.
+/* Write a function arrayToList that buils a list structure like the one above using [1,2,3,]. 
+//  Also write a function listToArray that produdces an array from list.
+// Then add a helper function prepend, which creates an element and list that adds the element
+//  to the front of the input list, and nth, which takes and a number
+// and return the element and the given position in the list 
+// (with zero reffering on the fisrt element)
+// if you haven't aleady, also write a recusrsive version of nth.
+Super tip
+
+
+*/ 
+
+
+let bingo = [1,2,3];
+
+let thisName = (i)=>{
+    return ("key" + (i+1));
+}
+
+let arrayToList = (array) =>{
+    let list = null; // having list null helps have a good stop, if not initialized you cant list in line 303.
+    for (let i = array.length - 1 ; i >= 0 ; i--){
+        list = {theName: thisName(i), rest: list}; // this part puts list in list.
+    }
+     return list;
+}
+console.log("List form array:", arrayToList(bingo));
+
+let myListToArray =(list)=>{ // this does not work since it's a list setup not multiple key valuse setup.
+    let considerThis = [];
+    for (var i in list){
+        considerThis.push(list[i]); 
+    }
+    return considerThis;
+}
+
+//console.log(myListToArray(arrayToList(bingo)))
+
+let listToArray = (list) =>{
+    let array = [];
+    for (let node = list ; node; node = node.rest){ //the node in the middle just means that if true, checks if node is there. the .rest is comming from what we called it up there.
+        array.push(node.theName); // pushing at the end of array. node.value did not work and gave me three undifined but three things in the array the problem was that I needed to change it to theName as that is the correct key to get the value.
+    }
+    return array;
+}   
+
+console.log("Array from list: ", listToArray(arrayToList(bingo)));
+
+let prepend = (value, list) =>{
+return {theName: value, rest:list};
+}
+
+// prepend(thisName(3),bingo); this was called incorrectly
+// do this instead, first add an array tho:
+let list = arrayToList(bingo);
+// make a new list to prepend
+let newList = prepend("key4", list);
+// check out the outcome
+
+console.log("Prepended list:", newList);
+console.log("Array form prepend list:", listToArray(newList));
+prepend('newValue',{value: 1, rest: null})
+
+let nth = (list ,n)=>{
+    if (!list) return undefined; // if this is not a list returns undefined.
+    else if (n == 0)return list.theName;// returns current node's value.
+    else return nth(list.rest, n-1); // move to the next node(list.rest) and count down until n becomes 0.
+}
+
+console.log(nth(list, 0));
+console.log(nth(list, 1));
+console.log(nth(list, 2));
+console.log(nth(bingo,0)); // bingo gives undifined because nth is looking for pattern which cannot be found in bingo.
+console.log(nth(bingo,1)); // bingo gives undifined because nth is looking for pattern which cannot be found in bingo.
+console.log(nth(newList,0));
+
+//---------------------------------------------------------------------Chapter 5.
